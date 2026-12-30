@@ -6,10 +6,11 @@
 <canvas id="cv" aria-label="Corpo em 3D"></canvas>
 <div class="row"><button onclick="vira(0)">Frente</button><button onclick="vira(Math.PI)">Costas</button><button aria-label="Afastar" onclick="zoom(1.25)">−</button><button aria-label="Aproximar" onclick="zoom(.8)">+</button></div>
 <small id="dica">Um dedo gira. Dois dedos ampliam, diminuem e movem. Toque na pele para colocar a arte.</small>
-<div id="pn" hidden><div class="c"><h2 id="sen"></h2><small>Referência geral. Cada pessoa sente de um jeito, e o tatuador confirma.</small></div>
 <div class="c"><label>Estilo<select id="es" onchange="val()"><option value="1">Fine line</option><option value="1.15">Blackwork</option><option value="1.2">Old school</option><option value="1.6">Realismo</option></select></label>
 <label>Tamanho aproximado: <b id="tl">8 cm</b><input type="range" id="tm" min="3" max="25" value="8" oninput="arte();val()"></label><label>Girar a arte<input type="range" id="gi" min="-180" max="180" value="0" oninput="arte()"></label><label>Imagem de referência (PNG sem fundo fica melhor)<input type="file" accept="image/*" onchange="carrega(this.files[0])"></label></div>
-<div class="c"><small>Estimativa (valores de exemplo)</small><h2 id="est"></h2></div><button class="p" onclick="envia()">Enviar pré-orçamento</button><p><button onclick="limpa()">Ver o corpo inteiro</button></p></div></div>
+<div id="pn" hidden><div class="c"><h2 id="sen"></h2><small>Referência geral. Cada pessoa sente de um jeito, e o tatuador confirma.</small></div>
+<div class="c"><small>Estimativa (valores de exemplo)</small><h2 id="est"></h2></div><p><button onclick="limpa()">Ver o corpo inteiro</button></p></div>
+<button class="p" onclick="envia()">Enviar pré-orçamento</button><p id="aviso" role="status"></p></div>
 <div id="fim" hidden></div>
 <p><small>Modelos 3D: “Base Female Body [Meshy]” e “Base Male Body [Meshy]”, de <a href="https://sketchfab.com/EthanfromEngland">EthanFromEngland</a>, licença <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adaptados para este protótipo.</small></p></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

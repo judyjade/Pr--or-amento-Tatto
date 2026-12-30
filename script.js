@@ -21,7 +21,7 @@ if(y>-.56)return["Joelho"+lado,3];if(y>-.88)return[(costas?"Panturrilha":"Canela
 function toque(e){const b=$("cv").getBoundingClientRect(),r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);
 const h=r.intersectObject(corpo)[0];if(!h)return;const novo=!reg;ponto=h.point.clone();normal=h.face.normal.clone();reg=regiao(ponto,normal);
 if(novo){alvo=ponto.clone();dist=1.1;ang=Math.atan2(normal.x,normal.z)}
-$("pn").hidden=false;$("sen").textContent=reg[0]+": sensibilidade "+["","baixa","média","alta"][reg[1]]+" "+"●".repeat(reg[1])+"○".repeat(3-reg[1]);arte();val();desenha()}
+$("pn").hidden=false;$("aviso").textContent="";$("sen").textContent=reg[0]+": sensibilidade "+["","baixa","média","alta"][reg[1]]+" "+"●".repeat(reg[1])+"○".repeat(3-reg[1]);arte();val();desenha()}
 function padrao(){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.lineWidth=10;x.setLineDash([24,14]);x.strokeStyle="#1d1b1a";x.beginPath();x.arc(128,128,118,0,7);x.stroke();return new THREE.CanvasTexture(c)}
 function arte(){const cm=+$("tm").value;$("tl").textContent=cm+" cm";if(!reg)return;if(decal){cena.remove(decal);decal.geometry.dispose()}
 const s=cm*2/170,o=new THREE.Object3D();o.position.copy(ponto);o.lookAt(ponto.clone().add(normal));o.rotateZ(+$("gi").value*Math.PI/180);
@@ -30,7 +30,7 @@ decal=new THREE.Mesh(new THREE.DecalGeometry(corpo,ponto,o.rotation,new THREE.Ve
 function carrega(f){if(!f)return;ref=URL.createObjectURL(f);const i=new Image();i.onload=()=>{tex=new THREE.Texture(i);tex.needsUpdate=true;arte()};i.src=ref}
 const valor=()=>Math.round((150+$("tm").value*22)*$("es").value*(1+(reg[1]-1)*.1)/10)*10;
 function val(){if(reg)$("est").textContent=brl(valor())}
-function envia(){desenha();const img=R.domElement.toDataURL();$("ed").hidden=true;const t=$("fim");t.hidden=false;
+function envia(){if(!reg){$("aviso").textContent="Toque no corpo para escolher o lugar da tattoo antes de enviar.";return}desenha();const img=R.domElement.toDataURL();$("ed").hidden=true;const t=$("fim");t.hidden=false;
 t.innerHTML=`<h1>O que o tatuador recebe</h1><div class="c"><h2>${reg[0]}</h2>${$("es").selectedOptions[0].text}, ${$("tm").value} cm<br>Sensibilidade: ${["","baixa","média","alta"][reg[1]]}<br>Estimativa: <b>${brl(valor())}</b><img src="${img}" alt="Posição no corpo" style="width:100%">${ref?`<img src="${ref}" alt="Referência" style="max-width:50%">`:""}</div><div class="c"><label>Valor final (R$)<input type="number" id="vf" value="${valor()}"></label><button class="p" onclick="this.textContent='Aprovado: '+brl(+vf.value)+' (simulação)'">Aprovar orçamento</button></div><button onclick="fim.hidden=true;ed.hidden=false;desenha()">Voltar e ajustar</button>`;scrollTo(0,0)}
 try{R=new THREE.WebGLRenderer({canvas:$("cv"),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
 cena=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.05,50);cena.add(new THREE.HemisphereLight(0xffffff,0x554a44,.85));const l=new THREE.DirectionalLight(0xffffff,.45);l.position.set(1,1,2);cena.add(l);const l2=new THREE.DirectionalLight(0xffffff,.3);l2.position.set(-1,.5,-2);cena.add(l2);
